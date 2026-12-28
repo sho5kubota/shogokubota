@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Opening from '../components/Opening.astro';
 ---
 
 <Layout>
@@ -30,15 +31,25 @@ import Layout from '../layouts/Layout.astro';
 
   <section class="hero">
     <picture>
-      <source srcset="/images/hero-mobile.webp" media="(max-width: 768px)" type="image/webp" />
-      <source srcset="/images/hero.webp" type="image/webp" />
-      <img src="/images/hero-opt.jpg" alt="琵琶湖バスフィッシングガイド" class="hero-img" fetchpriority="high" />
+      <source srcset="/images/hero-angler.webp" type="image/webp" />
+      <img src="/images/hero-angler.jpg" alt="マリーナでビッグバスを持つ久保田将吾" class="hero-img" width="1600" height="1200" fetchpriority="high" />
     </picture>
     <div class="hero-overlay"></div>
+    <Opening />
     <div class="hero-content">
-      <h1 class="en-heading">Enjoy fishing at Lake Biwa</h1>
-      <h2>琵琶湖バスフィッシングガイド｜スキルアップ重視・再現性のある釣りを丁寧にサポート</h2>
+      <h1 class="hero-ja">今日の魚を、<br class="sp-br" />探そう。</h1>
+      <h2>琵琶湖バスフィッシングガイド<br />大会で勝ってきた本物のガイドが、<br class="sp-br" />ご案内します。</h2>
+      <a href="#contact" class="btn-contact">予約・お問い合わせ</a>
     </div>
+  </section>
+
+  <section class="proof" aria-label="大会の実績">
+    <ul class="proof-list">
+      <li><strong>5年連続</strong><span>2022年から毎年、大会で優勝</span></li>
+      <li><strong>二連覇</strong><span>BATNET CLASSIC 2024・2025</span></li>
+      <li><strong>31,700g</strong><span>2日間合計のBATNETレコード</span></li>
+      <li><strong>年間優勝</strong><span>B League 2024（AOY）</span></li>
+    </ul>
   </section>
 
   <section class="bg-light" id="about">
@@ -47,11 +58,14 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="section-title">ガイドについて</h2>
       <div class="grid-2">
         <div class="text-block">
-          <h3>次回につながる、<br />再現性のある釣りを。</h3>
+          <h3>大会で勝ってきた、<br />本物のガイドが案内します。</h3>
           <p>こんにちは。久保田将吾です。</p>
-          <p>私はこれまでインバウンド向けの琵琶湖ガイドとして活動してきましたが、お客様とともにスキルアップしていけるような関係を理想とし、日本人の方にもガイドの募集を行うことにしました。</p>
-          <p>釣果を最優先する釣りではなく、次回以降の釣行につながるよう、基本から季節に応じたポイント選びや釣り方までを丁寧にガイドしていきます。</p>
-          <p>また、琵琶湖をホームレイクとされていないお客様にも、ご自身のホームレイクに戻ってから役立てていただけるようなガイドを心がけていきます。</p>
+          <p>ガイドをしながら、今も大会に出続けています。2022年から2026年まで毎年優勝し、BATNET CLASSICは二連覇。2日間で31,700gのBATNETレコードも出しました。</p>
+          <p>琵琶湖は毎日変わります。昨日の正解が、今日も正解とは限りません。大会で勝つには、その日の魚を自分で探し、食わせ方を見つけるしかありません。そこで磨いた技術と判断で、あなたの一日を案内します。</p>
+          <h4 class="way-label">上手くなりたい方へ</h4>
+          <p>ライブスコープで魚の動きを読む釣りも、シャローを撃つ釣りも、大会で勝つために磨いてきました。季節ごとの場所の選び方から食わせ方まで、基本から丁寧にお伝えします。ホームレイクに戻ってからも役立つ一日にします。</p>
+          <h4 class="way-label">とにかく楽しみたい方へ</h4>
+          <p>難しい話は抜きで大丈夫です。魚を探すのは任せてください。初めての方も、久しぶりの方も歓迎します。レンタルタックルも用意しています。竿が曲がった瞬間のドキドキを、思いきり楽しんでください。</p>
         </div>
         <div>
           <picture>
@@ -67,17 +81,22 @@ import Layout from '../layouts/Layout.astro';
     <div class="container">
       <span class="section-subtitle en-heading">Tournament Records</span>
       <h2 class="section-title">トーナメント成績</h2>
+      <p class="record-lead">BATNET CLASSIC 二連覇。<br class="sp-br" />2日間で31,700gのBATNETレコード。</p>
       <div class="grid-2 reverse">
         <div class="text-block">
+          <div class="record-year en-heading">2026</div>
+          <ul class="record-list">
+            <li>優勝 BATNET Category 1 最終戦</li>
+          </ul>
           <div class="record-year en-heading">2025</div>
           <ul class="record-list">
             <li>優勝 BATNET CLASSIC 25（二連覇）</li>
-            <li>優勝 BATNET S2D 31,700g/2 days（BATNETレコード）</li>
+            <li>優勝 BATNET S2D 2日間合計31,700g（BATNETレコード）</li>
           </ul>
           <div class="record-year en-heading">2024</div>
           <ul class="record-list">
-            <li>B League AOY</li>
-            <li>優勝 Place BATNET CLASSIC 24</li>
+            <li>B League 年間優勝（AOY）</li>
+            <li>優勝 BATNET CLASSIC 24</li>
             <li>2位 NBC Chapter Lake Biwa Tackleberry CUP</li>
             <li>2位 B League DEPS CUP</li>
           </ul>
@@ -91,11 +110,17 @@ import Layout from '../layouts/Layout.astro';
           </ul>
         </div>
         <div>
-          <picture>
-            <source srcset="/images/records-mobile.webp" media="(max-width: 768px)" type="image/webp" />
-            <img src="/images/records.webp" alt="久保田将吾 トーナメント" class="records-img" />
-          </picture>
+          <img src="/images/records-batnet.webp" alt="BATNETの会場でビッグバスを持つ久保田将吾" class="records-img" width="664" height="498" loading="lazy" />
         </div>
+      </div>
+      <div class="movie">
+        <div class="yt-facade" id="ytFacade" data-video-id="8MZrfCduvSk">
+          <button type="button" aria-label="BATNET CLASSIC 三連覇に挑む久保田将吾の動画を再生">
+            <img src="/images/batnet-classic-movie.webp" alt="BATNET CLASSIC 三連覇に挑む 久保田将吾" width="960" height="540" loading="lazy" />
+            <span class="yt-play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="movie-caption">BATNET CLASSIC 三連覇に挑んだ一戦。BOTTOMUPのYouTubeチャンネルより。</p>
       </div>
     </div>
   </section>
@@ -107,8 +132,8 @@ import Layout from '../layouts/Layout.astro';
       <div class="grid-2">
         <div>
           <picture>
-            <source srcset="/images/boat-mobile.webp" media="(max-width: 768px)" type="image/webp" />
-            <img src="/images/boat.webp" alt="Ranger Z20 ガイド艇" class="section-img" />
+            <source srcset="/images/boat-2026-mobile.webp" media="(max-width: 768px)" type="image/webp" />
+            <img src="/images/boat-2026.webp" alt="淡海マリーナのガイド艇 Ranger Z20" class="boat-img" />
           </picture>
         </div>
         <div class="text-block">
@@ -117,6 +142,7 @@ import Layout from '../layouts/Layout.astro';
           <h4 class="spec-label">ガイド艇</h4>
           <p>Ranger Z20<br />SUZUKI DF275S</p>
           <h4 class="spec-label">装備</h4>
+          <p><strong>ライブソナー</strong><br />Garmin ライブスコープ</p>
           <p><strong>フロント魚探</strong><br />$how AMT22 / Lowrance HDS Gen3</p>
           <p><strong>リア魚探</strong><br />Garmin 8412 / Lowrance HDS Carbon</p>
         </div>
@@ -142,6 +168,7 @@ import Layout from '../layouts/Layout.astro';
           <p class="price en-heading">¥80,000</p>
         </div>
       </div>
+      <p class="price-cta"><a href="#contact" class="btn-contact">空き状況を問い合わせる</a></p>
       <div class="note-box">
         <h4>基本情報</h4>
         <p>
@@ -160,9 +187,9 @@ import Layout from '../layouts/Layout.astro';
           <span class="section-subtitle en-heading" style="text-align:left;">Important Notes</span>
           <h2 class="section-title" style="text-align:left;margin-bottom:30px;">注意事項</h2>
           <p>お客様のご都合によるガイド中の早上がりにつきましてはガイド料金の全額を頂いております。<br />
-            天候、ボートトラブルによりガイド中止の場合は、ガイド開始より4時間を超えた場合ガイド料金の全額を頂いております。5時間を超えていない場合は1時間5,000円として料金を頂いております。</p>
+            天候、ボートトラブルによりガイド中止の場合は、ガイド開始より4時間を超えた場合はガイド料金の全額を頂いております。4時間以内の場合は1時間10,000円として料金を頂いております。</p>
           <h4 class="notes-label">ガイド中の怪我、事故について</h4>
-          <p>お客様の安全を最優先にガイドを致します。万が一の事故の場合は遊漁船適正化に関する法律に基づく保険適応及び、当方加入範囲内に限らせていただきます。<br />
+          <p>お客様の安全を最優先にガイドを致します。万が一の事故の場合は遊漁船適正化に関する法律に基づく保険適用及び、当方加入範囲内に限らせていただきます。<br />
             ※ルアー等の怪我も考えられますので保険証は必ずお持ちください。</p>
           <h4 class="notes-label">持ち物</h4>
           <ul class="items-list">
@@ -209,7 +236,7 @@ import Layout from '../layouts/Layout.astro';
           <button type="submit" class="btn-submit">送信する</button>
         </form>
         <p class="form-note">
-          ※メールが届かない場合がございます。返信がない場合は WhatsApp または Instagram（sho5kubota）までご連絡ください。<br />
+          ※メールが届かない場合がございます。返信がない場合は <a href="https://wa.me/819083360238" target="_blank" rel="noopener">WhatsApp（090-8336-0238）</a> または <a href="https://www.instagram.com/sho5kubota/" target="_blank" rel="noopener">Instagram（sho5kubota）</a> までご連絡ください。<br />
           ※@icloud.com 宛の返信でエラーになることが多いため、可能な限り別のアドレスをご利用ください。
         </p>
       </div>
@@ -218,9 +245,22 @@ import Layout from '../layouts/Layout.astro';
 
   <footer>
     <div class="container">
-      <p>©2025 SHO5 Guide Service All Rights Reserved.</p>
+      <p>©2026 SHO5 Guide Service All Rights Reserved.</p>
     </div>
   </footer>
+
+  <script>
+    // The YouTube player loads only after the visitor presses play.
+    const box = document.getElementById('ytFacade');
+    box?.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.videoId}?autoplay=1&rel=0`;
+      f.title = 'BATNET CLASSIC 三連覇に挑む 久保田将吾';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    });
+  </script>
 </Layout>
 
 <style>
@@ -366,6 +406,35 @@ import Layout from '../layouts/Layout.astro';
     letter-spacing: 0.1em;
   }
 
+  .hero { align-items: flex-end; justify-content: flex-start; text-align: left; }
+  .hero-img { top: 72px; height: calc(100% - 72px); object-position: center 45%; }
+  .hero-overlay { background: linear-gradient(0deg, rgba(20,18,16,0.88), rgba(20,18,16,0) 48%); }
+  .hero-content { width: 100%; max-width: none; padding: 0 5% 48px; }
+  .hero h1.hero-ja { font-family: var(--font-ja-heading); font-weight: 600; letter-spacing: 0.08em; font-size: 3.6rem; line-height: 1.4; margin-bottom: 8px; }
+  .boat-img { width: 100%; height: auto; }
+  .hero h2 { line-height: 2; font-weight: 400; text-shadow: 0 1px 12px rgba(0,0,0,0.5); }
+  .sp-br { display: none; }
+  .btn-contact { display: inline-block; margin-top: 20px; padding: 13px 34px; background: var(--color-accent-brown); color: #fff; font-weight: 500; letter-spacing: 0.08em; }
+  .btn-contact:hover { opacity: 0.85; }
+  .hero-content .btn-contact { position: absolute; right: 5%; bottom: 52px; }
+  section.proof { padding: 44px 5%; background: #1a1917; color: #fff; }
+  .proof-list { list-style: none; max-width: 1200px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+  .proof-list strong { display: block; font-family: var(--font-ja-heading); font-weight: 600; font-size: 2rem; line-height: 1.4; color: #d6b89b; }
+  .proof-list span { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+  .price-cta { text-align: center; margin: -20px 0 50px; }
+  .price-cta .btn-contact { margin-top: 0; }
+  .form-note a { text-decoration: underline; }
+  .way-label { font-size: 1.1rem; margin: 28px 0 8px; padding-left: 12px; border-left: 3px solid var(--color-accent-brown); }
+  .record-lead { text-align: center; font-family: var(--font-ja-heading); font-size: 1.5rem; margin: -30px 0 60px; color: #d6b89b; }
+  .movie { max-width: 900px; margin: 0 auto; }
+  .yt-facade { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .yt-facade button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .yt-facade img { width: 100%; height: 100%; object-fit: cover; }
+  .yt-facade :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .yt-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 54px; transform: translate(-50%, -50%); background: #f00; border-radius: 14px; }
+  .yt-play:after { content: ""; position: absolute; left: 30px; top: 15px; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .movie-caption { margin-top: 14px; text-align: center; font-size: 0.9rem; opacity: 0.8; }
+
   section { padding: 120px 5%; }
   .container { width: 100%; max-width: 1200px; margin: 0 auto; }
 
@@ -404,7 +473,7 @@ import Layout from '../layouts/Layout.astro';
   .section-img { width: 100%; height: 500px; object-fit: cover; display: block; }
   .section-img-tall { height: 600px; }
   .about-img { width: 100%; height: 650px; object-fit: cover; object-position: center 50%; display: block; }
-  .records-img { width: 100%; height: 600px; object-fit: contain; background: var(--color-bg-dark); display: block; }
+  .records-img { width: 100%; height: auto; display: block; }
 
   .text-block h3 {
     font-size: 1.8rem;
@@ -547,7 +616,6 @@ import Layout from '../layouts/Layout.astro';
     .section-title { margin-bottom: 40px; }
     .grid-2 { gap: 50px; }
     .about-img { height: 550px; }
-    .records-img { height: 500px; }
     .section-img { height: 400px; }
   }
   @media (max-width: 768px) {
@@ -558,6 +626,20 @@ import Layout from '../layouts/Layout.astro';
     .price-card { padding: 30px 20px; }
     .note-box { padding: 24px; }
     .hero h1 { font-size: 2.4rem; }
+    .hero h1.hero-ja { font-size: 2.6rem; margin-bottom: 14px; }
+    .hero { justify-content: center; text-align: center; }
+    .hero-img { top: 56px; height: calc(100% - 56px - 270px); object-position: 6% center; }
+    .hero-overlay { background: linear-gradient(0deg, var(--color-bg-dark) 270px, rgba(44,42,38,0) 380px); }
+    .hero-content { width: 100%; padding: 0 20px 36px; }
+    .sp-br { display: inline; }
+    .record-lead { font-size: 1.1rem; margin: 0 0 24px; }
+    .movie { margin-top: 36px; }
+    .price-cta { margin: 0 0 30px; }
+    section.proof { padding: 32px 4%; }
+    .proof-list { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+    .proof-list strong { font-size: 1.6rem; }
+    .proof-list span { display: block; font-size: 0.78rem; line-height: 1.6; letter-spacing: 0; }
+    .hero-content .btn-contact { position: static; margin-top: 16px; }
     .hero h2 { font-size: 0.95rem; line-height: 1.8; }
     .nav-links { display: none; }
     .menu-toggle-btn {
@@ -622,7 +704,6 @@ import Layout from '../layouts/Layout.astro';
     .section-title { font-size: 1.8rem; margin-bottom: 30px; }
     .section-img { height: 280px; object-fit: cover; background: none; }
     .about-img { height: 420px; object-position: center 35%; }
-    .records-img { width: 100%; height: auto; object-fit: fill; background: none; }
     .record-year { font-size: 1.5rem; margin-top: 25px; }
     .record-list li { font-size: 1rem; }
     .map-frame { height: 280px; }
@@ -639,7 +720,6 @@ import Layout from '../layouts/Layout.astro';
     .section-subtitle { font-size: 1.1rem; }
     .form-container { padding: 30px 16px; }
     .about-img { height: 320px; object-position: center 35%; }
-    .records-img { width: 100%; height: auto; object-fit: fill; background: none; }
     .section-img { height: 230px; object-fit: cover; background: none; }
     .price-card { padding: 25px 16px; }
     .price-card .price { font-size: 2rem; }

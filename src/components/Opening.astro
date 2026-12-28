@@ -1,0 +1,313 @@
+---
+// Opening sequence played inside the hero: black screen and vertical text
+// with noise and shake, then a strong noise cut that reveals the hero photo.
+// Motion follows hero-anime.html. Hidden unless the inline script below adds
+// html.op-on, so without JavaScript (or on any error) the hero shows as normal.
+const fontText = '最後にドキドキした釣りは、いつだ？ワクワクしているか？やるか、やらないか。今日の魚を、探そう。';
+const fontHref = `https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap&text=${encodeURIComponent(fontText)}`;
+---
+
+<script is:inline define:vars={{ fontHref }}>
+document.documentElement.classList.add('op-on');
+window.__opFont = fontHref;
+</script>
+
+<div class="op" id="op" aria-hidden="true">
+  <div class="op-screen" id="opScreen">
+    <div class="op-stage" id="opStage"></div>
+  </div>
+  <canvas class="op-noise" id="opNoise"></canvas>
+</div>
+
+<script is:inline>
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('op-on')) return;
+
+  var op = document.getElementById('op');
+  var screenEl = document.getElementById('opScreen');
+  var stage = document.getElementById('opStage');
+  var nv = document.getElementById('opNoise');
+  /* Center the text in the part of the hero below the fixed header */
+  var header = document.querySelector('header');
+  if (header) stage.style.top = header.offsetHeight + 'px';
+  var closed = false;
+  var noiseId = 0;
+
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, params || {});
+      } else {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: name }, params || {}));
+      }
+    } catch (e) {}
+  }
+
+  function close() {
+    if (closed) return;
+    closed = true;
+    noiseId++;
+    root.classList.remove('op-on');
+    if (op.parentNode) op.parentNode.removeChild(op);
+  }
+
+  /* Never leave the hero covered if something stalls */
+  setTimeout(close, 30000);
+
+  function wait(ms) {
+    return new Promise(function (r) { setTimeout(r, ms); });
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { close(); return; }
+
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = window.__opFont;
+  document.head.appendChild(link);
+
+  var scenes = [
+    { lines: ['最後にドキドキした', '釣りは、いつだ？'], step: 45, hold: 330 },
+    { lines: ['ワクワクしているか？'], step: 45, hold: 330 },
+    { lines: ['やるか、', 'やらないか。'], step: 45, hold: 380 },
+    { lines: ['今日の魚を、', '探そう。'], step: 50, hold: 550, last: true }
+  ];
+
+  /* ---------- noise + shake ---------- */
+  var nx = nv.getContext('2d');
+  var SC = 3;
+  var imgData = null;
+
+  function sizeNoise() {
+    nv.width = Math.max(2, Math.ceil(window.innerWidth / SC));
+    nv.height = Math.max(2, Math.ceil(window.innerHeight / SC));
+    imgData = nx.createImageData(nv.width, nv.height);
+  }
+  window.addEventListener('resize', sizeNoise);
+  sizeNoise();
+
+  function drawNoise(power) {
+    var w = nv.width, h = nv.height, d = imgData.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var v = Math.random() < 0.5 ? Math.random() * 110 : 120 + Math.random() * 135;
+      d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+    }
+    nx.putImageData(imgData, 0, 0);
+    /* tearing */
+    var bands = Math.round(3 + power * 3);
+    for (var b = 0; b < bands; b++) {
+      var y = Math.floor(Math.random() * h);
+      var bh = 2 + Math.floor(Math.random() * 12);
+      var off = Math.round((Math.random() - 0.5) * w * 0.35);
+      nx.drawImage(nv, 0, y, w, bh, off, y, w, bh);
+    }
+    /* bright scan lines */
+    nx.fillStyle = 'rgba(255,255,255,0.65)';
+    var lines = 1 + Math.floor(Math.random() * 3);
+    for (var l = 0; l < lines; l++) {
+      nx.fillRect(0, Math.floor(Math.random() * h), w, 1);
+    }
+  }
+
+  function setShake(amp) {
+    if (amp < 0.3) { screenEl.style.transform = ''; return; }
+    var x = (Math.random() - 0.5) * 2 * amp;
+    var y = (Math.random() - 0.5) * 2 * amp * 0.7;
+    screenEl.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(1.025)';
+  }
+
+  /* Resolves 75% into the strong part; the noise then fades in the background */
+  function noise(power) {
+    var id = ++noiseId;
+    var INT = 240 + power * 70;
+    var FADE = 520;
+    var SHAKE_END = INT + 200;
+    var amp0 = 9 * power;
+    var PEAK = 0.34;
+    return new Promise(function (resolve) {
+      var t0 = null, resolved = false;
+      function frame(ts) {
+        if (id !== noiseId) { if (!resolved) resolve(); return; }
+        if (t0 === null) t0 = ts;
+        var e = ts - t0;
+        var alpha;
+        if (e < INT) {
+          alpha = Math.min(1, e / 50) * PEAK * (0.6 + Math.random() * 0.4);
+        } else {
+          alpha = Math.max(0, 1 - (e - INT) / FADE) * PEAK * (0.75 + Math.random() * 0.25);
+        }
+        nv.style.opacity = alpha.toFixed(3);
+        drawNoise(power);
+        setShake(e < SHAKE_END ? amp0 * (1 - e / SHAKE_END) : 0);
+
+        if (!resolved && e >= INT * 0.75) { resolved = true; resolve(); }
+        if (e < INT + FADE) {
+          requestAnimationFrame(frame);
+        } else {
+          nv.style.opacity = 0;
+          setShake(0);
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  /* ---------- text ---------- */
+  function build(scene) {
+    var el = document.createElement('div');
+    el.className = 'op-scene' + (scene.last ? ' last' : '');
+    var text = document.createElement('p');
+    text.className = 'op-text';
+    var n = 0;
+    scene.lines.forEach(function (line) {
+      var l = document.createElement('span');
+      l.className = 'op-line';
+      Array.from(line).forEach(function (c) {
+        var s = document.createElement('span');
+        s.className = 'op-ch';
+        s.textContent = c;
+        s.style.setProperty('--d', (n * scene.step / 1000).toFixed(3) + 's');
+        n++;
+        l.appendChild(s);
+      });
+      text.appendChild(l);
+    });
+    el.appendChild(text);
+    el.dataset.count = n;
+    return el;
+  }
+
+  async function play() {
+    await wait(300);
+    for (var i = 0; i < scenes.length; i++) {
+      if (closed) return;
+      var sc = scenes[i];
+      var el = build(sc);
+      stage.appendChild(el);
+      void el.offsetWidth;
+
+      await noise(sc.last ? 1.5 : 1);
+      if (closed) return;
+      el.classList.add('show');
+
+      await wait(Number(el.dataset.count) * sc.step + 500);
+      if (closed) return;
+
+      if (sc.last) {
+        await wait(sc.hold);
+        if (closed) return;
+        /* the last cut reveals the hero photo with strong noise */
+        await noise(1.9);
+        if (closed) return;
+        screenEl.remove();
+        op.style.background = 'transparent';
+        track('opening_complete');
+        await wait(900);
+        close();
+        return;
+      }
+
+      await wait(sc.hold);
+      if (closed) return;
+      el.classList.add('out');
+      await wait(300);
+      if (closed) return;
+      el.remove();
+      await wait(40);
+    }
+  }
+
+  function start() {
+    play().catch(close);
+  }
+  if (document.fonts && document.fonts.ready) {
+    Promise.race([document.fonts.ready, wait(1200)]).then(start, start);
+  } else {
+    start();
+  }
+})();
+</script>
+
+<style is:global>
+  .op { display: none; }
+  html.op-on .op {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    background: #000;
+    color: #f2f2f2;
+    font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    text-align: left;
+  }
+
+  .op-screen {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    will-change: transform;
+  }
+  .op-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .op-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity .28s ease;
+  }
+  .op-scene.out { opacity: 0; }
+
+  .op-text {
+    writing-mode: vertical-rl;
+    font-weight: 500;
+    font-size: min(7.2vh, 12vw);
+    line-height: 2;
+    letter-spacing: 0.16em;
+    margin: 0;
+    animation: op-drift 12s linear forwards;
+  }
+  .op-scene.last .op-text { font-weight: 700; color: #fff; }
+  .op-line { display: block; }
+  .op-ch {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(-12px);
+    transition: opacity .5s ease, filter .5s ease, transform .5s ease;
+    transition-delay: var(--d, 0s);
+  }
+  .op-scene.show .op-ch {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  @keyframes op-drift {
+    from { transform: scale(1); }
+    to   { transform: scale(1.045); }
+  }
+
+  /* Drawn over the hero after the cover is removed, so the last noise fades out on the photo */
+  .op-noise {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 8;
+    mix-blend-mode: screen;
+  }
+</style>
