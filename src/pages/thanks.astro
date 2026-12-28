@@ -8,6 +8,15 @@ import Layout from '../layouts/Layout.astro';
     <p>お問い合わせいただきありがとうございます。<br />内容を確認の上、折り返しご連絡いたします。</p>
     <a href="/" class="btn-yellow">トップページに戻る</a>
   </div>
+  <script is:inline>
+    // Count an inquiry only right after a form submit, not on reloads or direct visits.
+    try {
+      if (sessionStorage.getItem('inquiry_submitted')) {
+        sessionStorage.removeItem('inquiry_submitted');
+        window.gtag('event', 'inquiry_success');
+      }
+    } catch (e) {}
+  </script>
 </Layout>
 
 <style>

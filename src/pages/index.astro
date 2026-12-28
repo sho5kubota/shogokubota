@@ -249,6 +249,12 @@ import Opening from '../components/Opening.astro';
     </div>
   </footer>
 
+  <script is:inline>
+    // Mark that the form was submitted, so /thanks can count the inquiry once.
+    document.querySelector('form[action="/api/contact"]')?.addEventListener('submit', () => {
+      try { sessionStorage.setItem('inquiry_submitted', '1'); } catch (e) {}
+    });
+  </script>
   <script>
     // The YouTube player loads only after the visitor presses play.
     const box = document.getElementById('ytFacade');
